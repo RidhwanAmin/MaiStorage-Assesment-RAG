@@ -119,7 +119,6 @@ python scripts/multimodal_ingest.py \
   --index <index_name>
 ```
 
-See [INDEXING_QUICKSTART.md](docs/INDEXING_QUICKSTART.md) for detailed indexing instructions.
 
 ## Usage
 
@@ -200,14 +199,14 @@ server: {
 - Maintains conversation context across multiple turns
 - Rewrites shortened queries using conversation history
 - Example: "What colors is it?" → "Simple Figure document colors"
-- See [CHAT_HISTORY_ARCHITECTURE.md](docs/CHAT_HISTORY_ARCHITECTURE.md)
+
 
 ### Citation System
 
 - Clickable citations in format `[filename.pdf#page=X]`
 - Sidebar shows source content when citation is clicked
 - Only displays clicked citation (not all sources)
-- See [FRONTEND_CITATION_BEHAVIOR.md](docs/FRONTEND_CITATION_BEHAVIOR.md)
+
 
 ## API Endpoints
 
@@ -220,15 +219,7 @@ server: {
 - `GET /api/chat_history/sessions/{id}` - Get specific session
 - `DELETE /api/chat_history/sessions/{id}` - Delete session
 
-## Documentation
 
-- [Frontend Updates](docs/FRONTEND_UPDATES.md) - UI/UX changes and features
-- [Citation Behavior](docs/FRONTEND_CITATION_BEHAVIOR.md) - How citations work
-- [Chat History Architecture](docs/CHAT_HISTORY_ARCHITECTURE.md) - Context-aware queries
-- [Chat History Test Results](docs/CHAT_HISTORY_TEST_RESULTS.md) - Multi-turn conversation tests
-- [Multimodal Implementation](docs/MULTIMODAL_IMPLEMENTATION.md) - GPT-4 Vision integration
-- [Message History Truncation](docs/MESSAGE_HISTORY_TRUNCATION.md) - Token management
-- [Indexing Quickstart](docs/INDEXING_QUICKSTART.md) - Document indexing guide
 
 ## Architecture
 
@@ -270,72 +261,6 @@ python test_query.py
 python test_conversation.py
 ```
 
-See [CHAT_HISTORY_TEST_RESULTS.md](docs/CHAT_HISTORY_TEST_RESULTS.md) for detailed test results.
-
-## Deployment
-
-For Azure deployment instructions, see:
-- [DEPLOYMENT.md](DEPLOYMENT.md)
-- [INFRASTRUCTURE_SETUP.md](INFRASTRUCTURE_SETUP.md)
-
-## Troubleshooting
-
-### Backend won't start
-
-- Verify Azure credentials in `.env`
-- Check Python version (3.11+ required)
-- Ensure all dependencies installed: `pip install -r requirements.txt`
-
-### Frontend errors
-
-- Clear node_modules: `rm -rf node_modules && npm install`
-- Check backend is running on port 8000
-- Verify proxy configuration in `vite.config.ts`
-
-### Search returns no results
-
-- Verify documents are indexed in Azure AI Search
-- Check search index name in `.env`
-- Ensure embeddings are generated during ingestion
-
-### Citations not clickable
-
-- Verify response format includes `[filename.pdf#page=X]` pattern
-- Check console for JavaScript errors
-- Ensure sources are parsed correctly in `parseSourcesFromResponse()`
-
-## Contributing
-
-This is a demonstration project. For production use, consider:
-
-1. **Security:**
-   - Add authentication/authorization
-   - Implement rate limiting
-   - Sanitize user inputs
-   - Use environment-specific configurations
-
-2. **Performance:**
-   - Implement message history truncation
-   - Add conversation summarization for long chats
-   - Enable response streaming for better UX
-   - Cache frequent queries
-
-3. **Monitoring:**
-   - Add Application Insights
-   - Track API usage and costs
-   - Monitor search quality metrics
-   - Log conversation analytics
-
-## License
-
-This project is for educational and demonstration purposes.
-
-## Support
-
-For questions or issues:
-- Check the [documentation](docs/)
-- Review test results in [CHAT_HISTORY_TEST_RESULTS.md](docs/CHAT_HISTORY_TEST_RESULTS.md)
-- See implementation details in [MULTIMODAL_IMPLEMENTATION.md](docs/MULTIMODAL_IMPLEMENTATION.md)
 
 ---
 
