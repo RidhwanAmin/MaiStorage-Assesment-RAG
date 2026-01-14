@@ -1,0 +1,49 @@
+# FastAPI and web server
+fastapi==0.115.0
+uvicorn[standard]==0.32.0
+python-multipart==0.0.12
+
+# Pydantic for settings and validation
+pydantic==2.10.0
+pydantic-settings==2.6.0
+
+# Azure SDKs
+azure-identity==1.19.0
+azure-search-documents==11.6.0
+azure-storage-blob==12.24.0
+azure-storage-file-datalake==12.17.0
+azure-cosmos==4.8.0
+
+# OpenAI
+# Note: 2.14.0+ required for compatibility with httpx 0.28.x
+openai==2.14.0
+
+# RAG and document processing dependencies
+numpy==2.1.0
+pillow==11.0.0
+pypdf==5.1.0
+pymupdf==1.24.14
+tiktoken==0.8.0
+
+# Prompt management
+# Note: 0.1.29 is not available, using latest stable 0.1.x version
+prompty==0.1.50
+
+# Azure AI services (for multimodal)
+azure-ai-vision-imageanalysis==1.0.0b3
+azure-ai-formrecognizer==3.3.3
+azure-ai-documentintelligence==1.0.2
+
+# Monitoring and telemetry
+opentelemetry-api==1.28.2
+opentelemetry-sdk==1.28.2
+opentelemetry-instrumentation-fastapi==0.49b2
+
+# Utilities
+python-dotenv==1.0.1
+aiohttp==3.10.11
+tenacity==9.1.2
+beautifulsoup4==4.12.3
+html2text==2024.2.26
+lxml==5.3.0
+rich==13.7.0

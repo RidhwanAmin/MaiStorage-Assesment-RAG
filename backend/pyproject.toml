@@ -1,0 +1,58 @@
+[project]
+name = "azure-rag-backend"
+version = "2.0.0"
+description = "FastAPI backend for Azure OpenAI RAG Demo"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "python-multipart>=0.0.12",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.6.0",
+    "azure-identity>=1.19.0",
+    "azure-search-documents>=11.6.0",
+    "azure-storage-blob>=12.24.0",
+    "azure-cosmos>=4.8.0",
+    "openai>=1.55.0",
+    "numpy>=2.1.0",
+    "pillow>=11.0.0",
+    "pypdf>=5.1.0",
+    "tiktoken>=0.8.0",
+    "prompty>=0.1.29",
+    "azure-ai-vision-imageanalysis>=1.0.0b3",
+    "azure-ai-formrecognizer>=3.3.3",
+    "opentelemetry-api>=1.28.2",
+    "opentelemetry-sdk>=1.28.2",
+    "opentelemetry-instrumentation-fastapi>=0.49b2",
+    "python-dotenv>=1.0.1",
+    "aiohttp>=3.11.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "httpx>=0.24.0",
+    "black>=23.7.0",
+    "ruff>=0.0.282",
+]
+
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["app"]
+include-package-data = true
+
+[tool.setuptools.package-data]
+app = ["**/*.prompty"]
+
+[tool.black]
+line-length = 120
+target-version = ["py310", "py311", "py312", "py313"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"

@@ -1,0 +1,37 @@
+# Minimal requirements for Vercel deployment - only packages with pre-built wheels
+# FastAPI and web server
+fastapi==0.115.0
+uvicorn==0.32.0
+python-multipart==0.0.12
+
+# Pydantic for settings and validation
+pydantic==2.10.0
+pydantic-settings==2.6.0
+
+# Azure SDKs (all have pre-built wheels)
+azure-identity==1.19.0
+azure-search-documents==11.6.0
+azure-storage-blob==12.24.0
+azure-storage-file-datalake==12.17.0
+azure-cosmos==4.8.0
+
+# OpenAI
+openai==2.14.0
+
+# Core dependencies (all have pre-built wheels)
+numpy==2.1.0
+tiktoken==0.8.0
+
+# Prompt management
+prompty==0.1.50
+
+# Monitoring and telemetry
+opentelemetry-api==1.28.2
+opentelemetry-sdk==1.28.2
+opentelemetry-instrumentation-fastapi==0.49b2
+
+# Utilities
+python-dotenv==1.0.1
+aiohttp==3.10.11
+tenacity==9.1.2
+gunicorn==21.2.0

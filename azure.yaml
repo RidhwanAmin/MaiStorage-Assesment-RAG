@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+
+name: azure-openai-rag-fastapi
+metadata:
+  template: azure-openai-rag-fastapi@2.0.0
+  description: RAG chat app with FastAPI backend (single-user, no authentication)
+requiredVersions:
+  azd: ">= 1.17.0"
+
+services:
+  backend:
+    project: ./backend
+    language: py
+    host: containerapp
+    docker:
+      path: ./Dockerfile
+      context: ./
+      remoteBuild: true
+    hooks:
+      # Build frontend and include in Docker image
+      prebuild:
+        windows:
+          shell: pwsh
+          run: |
+            Write-Host "Building frontend..."
+            cd ../azure-search-openai-demo/app/frontend
+            npm install
+            npm run build
+            Write-Host "Copying frontend build to backend..."
+            Copy-Item -Recurse -Force ./dist ../../azure-openai-rag-demo/backend/static
+          interactive: false
+          continueOnError: false
+        posix:
+          shell: sh
+          run: |
+            echo "Building frontend..."
+            cd ../azure-search-openai-demo/app/frontend
+            npm install
+            npm run build
+            echo "Copying frontend build to backend..."
+            mkdir -p ../../azure-openai-rag-demo/backend/static
+            cp -r ./dist/* ../../azure-openai-rag-demo/backend/static/
+          interactive: false
+          continueOnError: false
+
+hooks:
+  # Skip authentication setup (single-user mode)
+  preprovision:
+    windows:
+      shell: pwsh
+      run: |
+        Write-Host "Setting up environment for single-user deployment..."
+        azd env set USE_AUTHENTICATION false
+        azd env set USE_CLOUD_INGESTION false
+      interactive: false
+      continueOnError: false
+    posix:
+      shell: sh
+      run: |
+        echo "Setting up environment for single-user deployment..."
+        azd env set USE_AUTHENTICATION false
+        azd env set USE_CLOUD_INGESTION false
+      interactive: false
+      continueOnError: false
+
+  # Run document ingestion after provisioning
+  postprovision:
+    windows:
+      shell: pwsh
+      run: ./scripts/prepdocs.ps1
+      interactive: true
+      continueOnError: true
+    posix:
+      shell: sh
+      run: ./scripts/prepdocs.sh
+      interactive: true
+      continueOnError: true

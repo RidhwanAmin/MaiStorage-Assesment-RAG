@@ -1,0 +1,48 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "environmentName": {
+      "value": "${AZURE_ENV_NAME}"
+    },
+    "location": {
+      "value": "${AZURE_LOCATION}"
+    },
+    "openAiResourceGroupLocation": {
+      "value": "${AZURE_OPENAI_RESOURCE_GROUP_LOCATION=eastus}"
+    },
+    "useVectors": {
+      "value": true
+    },
+    "useMultimodal": {
+      "value": false
+    },
+    "useUserUpload": {
+      "value": false
+    },
+    "useChatHistoryCosmos": {
+      "value": true
+    },
+    "searchServiceSkuName": {
+      "value": "basic"
+    },
+    "storageAccountSkuName": {
+      "value": "Standard_LRS"
+    },
+    "cosmosDbSkuName": {
+      "value": "serverless"
+    },
+    "chatGptModelName": {
+      "value": "gpt-4o-mini"
+    },
+    "chatGptModelVersion": {
+      "value": "2024-07-18"
+    },
+    "embeddingModelName": {
+      "value": "text-embedding-3-large"
+    },
+    "embeddingDimensions": {
+      "value": 3072
+    }
+  }
+}

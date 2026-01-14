@@ -1,0 +1,93 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+.pytest_cache/
+.coverage
+htmlcov/
+*.cover
+.hypothesis/
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+
+# Environment variables
+.env
+.env.local
+.env.production
+.env.temp
+.env.azd
+
+# Vercel (backend - we use Azure for backend)
+backend/.vercel/
+backend/vercel.json
+backend/.vercelignore
+backend/requirements-vercel.txt
+backend/import-env-to-vercel.sh
+backend/api/
+
+# Vercel (frontend - keep frontend/.vercel for deployment tracking)
+frontend/.vercel/
+frontend/dist/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+package-lock.json
+yarn.lock
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
+logs/
+*.log.*
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+fix_*.py
+
+# Documentation (not for GitHub)
+*.md
+!README.md
+
+# Azure
+.azure/
+local.settings.json
+
+# Build outputs
+*.pyc
+dist/
+build/
